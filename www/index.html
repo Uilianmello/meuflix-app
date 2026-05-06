@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu App</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0b0b0b;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 18px;
+      background: #111;
+      font-size: 24px;
+      font-weight: bold;
+      color: #e50914;
+    }
+
+    .banner {
+      padding: 30px 20px;
+      background: linear-gradient(to right, #111, #333);
+    }
+
+    .banner h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    .banner p {
+      color: #ccc;
+    }
+
+    .btn {
+      background: #e50914;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .section {
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .card {
+      background: #181818;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: #333;
+    }
+
+    .card h3 {
+      padding: 10px;
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .card button {
+      margin: 10px;
+      width: calc(100% - 20px);
+    }
+  </style>
+</head>
+<body>
+
+<header>MeuFlix</header>
+
+<div class="banner">
+  <h1>Bem-vindo ao Meu App</h1>
+  <p>Assista seus conteúdos favoritos em um só lugar.</p>
+  <button class="btn" onclick="assistir('Vídeo destaque')">Assistir agora</button>
+</div>
+
+<div class="section">
+  <h2>Conteúdos</h2>
+
+  <div class="grid" id="lista"></div>
+</div>
+
+<script>
+  const videos = [
+    {
+      titulo: "Aula 1",
+      imagem: "https://via.placeholder.com/300x400?text=Aula+1",
+      video: "https://www.w3schools.com/html/mov_bbb.mp4"
+    },
+    {
+      titulo: "Aula 2",
+      imagem: "https://via.placeholder.com/300x400?text=Aula+2",
+      video: "https://www.w3schools.com/html/movie.mp4"
+    },
+    {
+      titulo: "Conteúdo Premium",
+      imagem: "https://via.placeholder.com/300x400?text=Premium",
+      video: "https://www.w3schools.com/html/mov_bbb.mp4"
+    }
+  ];
+
+  const lista = document.getElementById("lista");
+
+  videos.forEach((item) => {
+    lista.innerHTML += `
+      <div class="card">
+        <img src="${item.imagem}">
+        <h3>${item.titulo}</h3>
+        <button class="btn" onclick="abrirVideo('${item.video}')">Assistir</button>
+      </div>
+    `;
+  });
+
+  function abrirVideo(url) {
+    document.body.innerHTML = `
+      <header>MeuFlix</header>
+      <video src="${url}" controls autoplay style="width:100%;height:80vh;background:black;"></video>
+      <div style="padding:20px;">
+        <button class="btn" onclick="location.reload()">Voltar</button>
+      </div>
+    `;
+  }
+
+  function assistir(nome) {
+    alert("Abrindo: " + nome);
+  }
+</script>
+
+</body>
+</html>
